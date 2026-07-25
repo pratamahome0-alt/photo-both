@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratama Photo Booth</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Pratama Digital</p>
+        <h1>📸 Pratama Photo Booth</h1>
+        <p class="subtitle">Ambil 4 foto otomatis, buat strip foto, lalu bagikan hasilnya dengan satu klik.</p>
+        <div class="feature-list">
+          <span class="feature-chip">📷 Kamera Live</span>
+          <span class="feature-chip">⚡ 4 Foto Otomatis</span>
+          <span class="feature-chip">⬇️ Download & Share</span>
+        </div>
+      </div>
+      <div class="badge">✨ 4 Foto Cepat</div>
+    </header>
+
+    <section class="camera-panel">
+      <div class="camera-box">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="captureCanvas" style="display:none;"></canvas>
+        <div id="flash"></div>
+        <div id="countdown">3</div>
+      </div>
+
+      <div class="controls">
+        <div class="button-group">
+          <button id="startBtn">📸 Mulai Photo Booth</button>
+          <button id="retakeBtn" disabled>🔄 Ambil Ulang</button>
+        </div>
+
+        <div class="progress" aria-label="Progress foto">
+          <div class="step active">1</div>
+          <div class="step">2</div>
+          <div class="step">3</div>
+          <div class="step">4</div>
+        </div>
+
+        <div class="filter-section">
+          <p class="filter-title">🎨 Filter cantik</p>
+          <div class="filter-group">
+            <button type="button" class="filter-btn active" data-filter="none">Tanpa Filter</button>
+            <button type="button" class="filter-btn" data-filter="glam">Glam</button>
+            <button type="button" class="filter-btn" data-filter="vintage">Vintage</button>
+            <button type="button" class="filter-btn" data-filter="dream">Dream</button>
+            <button type="button" class="filter-btn" data-filter="film">Film</button>
+          </div>
+        </div>
+
+        <div class="preview-section">
+          <p class="filter-title">👀 Preview Hasil</p>
+          <div class="preview-grid">
+            <div class="preview-item"><img src="" alt="Foto 1" /></div>
+            <div class="preview-item"><img src="" alt="Foto 2" /></div>
+            <div class="preview-item"><img src="" alt="Foto 3" /></div>
+            <div class="preview-item"><img src="" alt="Foto 4" /></div>
+          </div>
+        </div>
+
+        <p class="hint">Posisikan wajah Anda di tengah frame dan tunggu proses pengambilan foto selesai.</p>
+      </div>
+    </section>
+
+    <section class="result-panel">
+      <div class="result-header">
+        <h2>Hasil Strip Photo</h2>
+        <p>Strip Anda akan tampil otomatis setelah semua foto selesai diambil.</p>
+      </div>
+
+      <div class="strip-wrapper">
+        <canvas id="stripCanvas"></canvas>
+      </div>
+
+      <div class="result-buttons">
+        <button id="downloadBtn" disabled>⬇ Download</button>
+        <button id="waBtn" disabled>💬 WhatsApp</button>
+      </div>
+    </section>
+
+    <footer>Pratama Digital © 2026</footer>
+  </div>
+
+  <audio id="shutterSound">
+    <source src="assets/shutter.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
